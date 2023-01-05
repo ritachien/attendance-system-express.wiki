@@ -1,0 +1,46 @@
+## Tables  
+已上線功能目前使用到兩張資料表，分別是:  
+1. Users - user 相關資料  
+2. Records - 打卡記錄相關資料  
+3. Status - 打卡狀態(現階段只直接放後端檔案中，未放入資料庫) 
+
+### Users 欄位說明  
+| DB  | 欄位       | 內容                  | 資料型別     |
+| --- | ---------- | --------------------- | ------------ |
+| PK  | id         | id                    | String(UUID) |
+|     | account    | 帳號                  | String       |
+|     | password   | 密碼                  | String       |
+|     | name       | 使用者真實姓名        | String       |
+|     | email      | email                 | String       |
+|     | errorTimes | 登入密碼連續錯誤次數  | Tinyint      |
+|     | isAdmin    | 判斷是一般員工還是 HR | Boolean      |
+|     | createdAt  | 資料建立時間          | Timestamp    |
+|     | updatedAt  | 資料更新時間          | Timestamp    |
+
+***  
+
+1. `id` 欄位選擇使用 UUID 是為了產生比較複雜的 `id` 值，除了不容易發生重複外，當 `id` 值暴露到 client 端時，也不容易被馬上記住。因為後端資料操作多數需要用到 `userId`，因此改成較複雜的 `id` 形式多層保護。  
+2. `account`、`password` 用於登入，使用者可自行更改。  
+3. `eamil` 可用於後續打卡狀態異常通知。  
+4. `errorTimes` 用於判斷帳號是否上鎖，
+
+### Records 欄位說明  
+| DB  | 欄位      | 內容                 | 資料型別     |
+| --- | --------- | -------------------- | ------------ |
+| PK  | id        | id                   | Integer      |
+| FK  | userId    | 這筆紀錄屬於哪個員工 | String(UUID) |
+|     | date      | 打卡記錄日期         | Date         |
+|     | clockIn   | 上班卡時間           | Timestamp    |
+|     | clockOut  | 下班卡時間           | Timestamp    |
+|     | duration  | 上/下班時間間隔      | Integer      |
+|     | status    | 打卡記錄狀態         | Tinyint      |
+|     | createdAt | 資料建立時間         | Timestamp    |
+|     | updatedAt | 資料更新時間         | Timestamp    |
+
+***  
+
+1. `date` 根據換日時間判斷。
+2. `clockIn`、`clockOut` 使用 Timestamp 儲存絕對時間，可依不同時區用套件判斷打卡記錄日期。  
+
+### Status 欄位說明  
+放在[公司設定](公司設定.md)檔案中，沒有建入資料庫。目前的狀態種類很少，如果建入資料庫中進行資料連結，在每次變動 Record.status 欄位時都需要另外向資料庫請求 Status 資料。  
