@@ -43,4 +43,4 @@
 2. `clockIn`、`clockOut` 使用 Timestamp 儲存絕對時間，可依不同時區用套件判斷打卡記錄日期。  
 
 ### Status 欄位說明  
-放在[公司設定](公司設定.md)檔案中，沒有建入資料庫。目前的狀態種類很少，如果建入資料庫中進行資料連結，在每次變動 Record.status 欄位時都需要另外向資料庫請求 Status 資料。  
+放在[公司設定](https://github.com/ritachien/attendance-system-express/wiki/%E5%85%AC%E5%8F%B8%E8%A8%AD%E5%AE%9A)檔案中，沒有建入資料庫。目前的狀態種類很少，如果建入資料庫中進行資料連結，在每次變動 Record.status 欄位時都需要另外向資料庫請求 Status 資料。  
